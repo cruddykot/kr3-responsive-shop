@@ -75,19 +75,16 @@ body {
     flex-direction: row;
     justify-content: space-between;
     align-items: center;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background-color: var(--color-surface);
   }
 
   .site-nav__list {
     flex-direction: row;
     flex-wrap: wrap;
     align-items: center;
-  }
-
-  .site-header {
-    position: sticky;
-    top: 0;
-    z-index: 100;
-    background-color: var(--color-surface);
   }
 }
 
@@ -168,20 +165,23 @@ body {
    6. Каталог и боковой фильтр
    =================================== */
 
+/* Базово (мобильные): колонка в 1 ячейку */
 .catalog-layout {
   display: grid;
+  grid-template-columns: 1fr;
   gap: var(--space-lg);
-  grid-template-areas: none;
+  margin-bottom: var(--space-xl);
 }
 
 .catalog-filters {
-  order: -1;
+  order: -1; /* Фильтр сверху на мобилке */
 }
 
 .catalog-products {
   min-width: 0;
 }
 
+/* На планшетах и десктопе: фильтр слева */
 @media (min-width: 1024px) {
   .catalog-layout {
     grid-template-columns: 280px minmax(0, 1fr);
@@ -205,6 +205,7 @@ body {
   aspect-ratio: 4 / 3;
   object-fit: cover;
   border-radius: var(--radius-md);
+  margin-bottom: var(--space-sm);
 }
 
 /* ===================================
@@ -303,4 +304,48 @@ body {
     right: 32px;
     bottom: 32px;
   }
+}
+
+/* ===================================
+   12. Доступность (A11y)
+   =================================== */
+
+/* Ссылка пропуска */
+.skip-link {
+  position: absolute;
+  left: 16px;
+  top: -100px;
+  z-index: 1000;
+  padding: 8px 12px;
+  color: #ffffff;
+  background-color: #111111;
+  border-radius: 6px;
+  text-decoration: none;
+  transition: top 0.2s ease;
+}
+
+.skip-link:focus,
+.skip-link:focus-visible {
+  top: 16px;
+}
+
+/* Видимый фокус для всех интерактивных элементов */
+:focus-visible {
+  outline: 3px solid var(--color-primary, #0057b8);
+  outline-offset: 3px;
+}
+
+.site-nav__link:focus-visible,
+.button:focus-visible,
+.form-field input:focus-visible,
+.form-field select:focus-visible,
+.form-field textarea:focus-visible,
+.order-form__input:focus-visible {
+  outline: 3px solid var(--color-primary, #0057b8);
+  outline-offset: 3px;
+}
+
+/* Улучшение контрастности */
+:root {
+  --color-muted: #4b5563; /* Более темный серый для текста (было #666666) */
 }
