@@ -11,13 +11,16 @@
 </head>
 <body>
 
+  <!-- Ссылка пропуска для клавиатуры -->
+  <a class="skip-link" href="#main">Перейти к основному содержимому</a>
+
   <header>
     <div class="site-header">
       <a class="site-logo" href="index.html">ShopProject</a>
 
       <nav class="site-nav" aria-label="Основная навигация">
         <ul class="site-nav__list">
-          <li><a href="index.html">Главная</a></li>
+          <li><a href="index.html" aria-current="page">Главная</a></li>
           <li><a href="catalog.html">Каталог</a></li>
           <li><a href="contacts.html">Контакты</a></li>
           <li><a href="index.html#advantages">Преимущества</a></li>
@@ -28,31 +31,28 @@
     </div>
   </header>
 
-  <main>
-
+  <!-- Добавлен id="main" -->
+  <main id="main">
     <section class="hero">
-  <div class="hero__content">
-    <h1 class="hero__title">Учебный интернет-магазин</h1>
-    <p>
-      Это стартовая страница учебного frontend-проекта.
-      В дальнейшем на её основе будет разработан многостраничный сайт
-      интернет-магазина или каталога услуг.
-    </p>
-    <a class="button" href="#popular">Перейти к товарам</a>
-  </div>
+      <div class="hero__content">
+        <h1 class="hero__title">Учебный интернет-магазин</h1>
+        <p>...</p>
+        <a class="button" href="#popular">Перейти к товарам</a>
+      </div>
 
-  <picture>
-    <source media="(min-width: 1200px)" srcset="images/hero-desktop.jpg">
-    <source media="(min-width: 768px)" srcset="images/hero-tablet.jpg">
-    <img
-      src="images/hero-mobile.jpg"
-      alt="Каталог учебных товаров"
-      width="640"
-      height="360"
-      class="hero__image"
-    >
-  </picture>
-</section>
+      <!-- ВОТ ЭТОТ БЛОК ОТВЕЧАЕТ ЗА КАРТИНКУ -->
+      <picture>
+        <source media="(min-width: 1200px)" srcset="images/hero-desktop.jpg">
+        <source media="(min-width: 768px)" srcset="images/hero-tablet.jpg">
+        <img
+          src="images/hero-mobile.jpg"
+          alt="Каталог учебных товаров"
+          width="640"
+          height="360"
+          class="hero__image"
+        >
+      </picture>
+    </section>
 
     <section class="section" id="advantages">
       <h2>Преимущества проекта</h2>
@@ -68,29 +68,28 @@
       <h2>Популярные товары</h2>
 
       <div class="products-grid">
-
         <article class="product-card">
-  <img
-    src="images/product-1-640.jpg"
-    srcset="images/product-1-480.jpg 480w,
-            images/product-1-640.jpg 640w,
-            images/product-1-960.jpg 960w"
-    sizes="(max-width: 639px) 100vw,
-           (max-width: 1023px) 50vw,
-           33vw"
-    alt="Товар 1"
-    width="640"
-    height="480"
-    loading="lazy"
-    class="product-card__image"
-  >
-  <h3>Товар 1</h3>
-  <p>Краткое описание учебного товара.</p>
-  <p>Цена: 1000 руб.</p>
-  <button class="button product-card__button" type="button" data-product="Товар 1">
-    Заказать
-  </button>
-</article>
+          <img
+            src="images/product-1-640.jpg"
+            srcset="images/product-1-480.jpg 480w,
+                    images/product-1-640.jpg 640w,
+                    images/product-1-960.jpg 960w"
+            sizes="(max-width: 639px) 100vw,
+                   (max-width: 1023px) 50vw,
+                   33vw"
+            alt="Товар 1"
+            width="640"
+            height="480"
+            loading="lazy"
+            class="product-card__image" 
+          >
+          <h3>Товар 1</h3>
+          <p>Краткое описание учебного товара.</p>
+          <p>Цена: 1000 руб.</p>
+          <button class="button product-card__button" type="button" data-product="Товар 1">
+            Заказать
+          </button>
+        </article>
 
         <article class="product-card">
           <h3>Товар 2</h3>
@@ -109,7 +108,6 @@
             Заказать
           </button>
         </article>
-
       </div>
     </section>
 
@@ -121,7 +119,6 @@
         Flex/Grid, БЭМ-структура и адаптивная версия сайта.
       </p>
     </aside>
-
   </main>
 
   <footer id="contacts">
@@ -129,59 +126,32 @@
     <p>Дисциплина: Фронтенд и бэкенд разработка</p>
   </footer>
 
+  <!-- Модальное окно -->
   <dialog class="order-dialog" id="order-dialog" aria-labelledby="order-dialog-title">
     <h2 id="order-dialog-title">Оформление заявки</h2>
-
+    
     <form class="order-form" id="order-form" action="#" method="post" novalidate>
-
+      
       <input id="selected-product" name="selected-product" type="hidden">
-
+      
       <div class="form-field">
-        <label for="order-name">Имя</label>
-        <input
-          id="order-name"
-          name="name"
-          type="text"
-          placeholder="Введите ваше имя"
-          minlength="2"
-          autocomplete="given-name"
-          required
-        >
+        <label for="order-name">Имя <span aria-hidden="true">*</span></label>
+        <input id="order-name" name="name" type="text" placeholder="Введите ваше имя" autocomplete="given-name" required>
       </div>
 
       <div class="form-field">
-        <label for="order-email">E-mail</label>
-        <input
-          id="order-email"
-          name="email"
-          type="email"
-          placeholder="example@mail.ru"
-          autocomplete="email"
-          required
-        >
+        <label for="order-email">E-mail <span aria-hidden="true">*</span></label>
+        <input id="order-email" name="email" type="email" placeholder="example@mail.ru" autocomplete="email" required>
       </div>
 
       <div class="form-field">
-        <label for="order-phone">Телефон</label>
-        <input
-          id="order-phone"
-          name="phone"
-          type="tel"
-          inputmode="tel"
-          placeholder="+7 (900) 000-00-00"
-          pattern="^\+7 \(\d{3}\) \d{3}-\d{2}-\d{2}$"
-          required
-        >
+        <label for="order-phone">Телефон <span aria-hidden="true">*</span></label>
+        <input id="order-phone" name="phone" type="tel" inputmode="tel" placeholder="+7 (900) 000-00-00" required>
         <small>Формат: +7 (900) 000-00-00</small>
       </div>
 
       <div class="form-field">
-        <label for="order-date">Дата связи</label>
-        <input id="order-date" name="date" type="date">
-      </div>
-
-      <div class="form-field">
-        <label for="order-topic">Тема заявки</label>
+        <label for="order-topic">Тема заявки <span aria-hidden="true">*</span></label>
         <select id="order-topic" name="topic" required>
           <option value="">Выберите тему</option>
           <option value="product">Заказ товара</option>
@@ -192,12 +162,7 @@
 
       <div class="form-field">
         <label for="order-comment">Комментарий</label>
-        <textarea
-          id="order-comment"
-          name="comment"
-          rows="4"
-          placeholder="Укажите дополнительную информацию"
-        ></textarea>
+        <textarea id="order-comment" name="comment" rows="4" placeholder="Укажите дополнительную информацию"></textarea>
       </div>
 
       <div class="form-field form-field--checkbox">
@@ -208,14 +173,15 @@
       </div>
 
       <div class="form-actions">
-        <button type="button" id="close-order-dialog">Закрыть</button>
+        <!-- Добавлен aria-label для понятности -->
+        <button type="button" id="close-order-dialog" aria-label="Закрыть окно">Закрыть</button>
         <button type="submit">Отправить заявку</button>
       </div>
 
     </form>
   </dialog>
 
-  <p class="success-message" id="success-message" hidden>
+  <p class="success-message" id="success-message" role="alert" hidden>
     Форма успешно отправлена!
   </p>
 
